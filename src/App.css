@@ -1,0 +1,90 @@
+.game {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.game h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: 0.03em;
+}
+
+.status {
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  font-weight: 700;
+  min-width: 210px;
+}
+
+.status.win {
+  background: rgba(34, 197, 94, 0.3);
+  color: #bbf7d0;
+}
+
+.status.draw {
+  background: rgba(248, 113, 113, 0.25);
+  color: #fecaca;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(88px, 110px));
+  gap: 0.8rem;
+}
+
+.square {
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(148, 163, 184, 0.5);
+  border-radius: 1rem;
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.square:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.square:focus-visible,
+.reset:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.square.x {
+  color: #fbbf24;
+}
+
+.square.o {
+  color: #60a5fa;
+}
+
+.reset {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #67e8f9;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.reset:hover {
+  background: #22d3ee;
+  transform: translateY(-1px);
+}
